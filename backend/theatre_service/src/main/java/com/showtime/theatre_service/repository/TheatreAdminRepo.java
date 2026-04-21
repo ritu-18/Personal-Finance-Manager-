@@ -15,4 +15,5 @@ public interface TheatreAdminRepo extends JpaRepository<TheatreAdmin, Integer>{
 	boolean existsByEmail(String email);
     Optional<TheatreAdmin> findByEmail(String email);
     Page<TheatreAdmin> findByStatus(TheatreAdminReqStatus status, Pageable pageable);
+	boolean existsByAddress(String address);
 }

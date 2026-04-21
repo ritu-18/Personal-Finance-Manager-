@@ -39,6 +39,56 @@ public class Show {
 	private LocalTime show_time;
 	
 	private String languages;
+
+	public Integer getShow_id() {
+		return show_id;
+	}
+
+	public void setShow_id(Integer show_id) {
+		this.show_id = show_id;
+	}
+
+	public Movie getMovie() {
+		return movie;
+	}
+
+	public void setMovie(Movie movie) {
+		this.movie = movie;
+	}
+
+	public Screen getScreen() {
+		return screen;
+	}
+
+	public void setScreen(Screen screen) {
+		this.screen = screen;
+	}
+
+	public LocalDate getShow_date() {
+		return show_date;
+	}
+
+	public void setShow_date(LocalDate show_date) {
+		this.show_date = show_date;
+	}
+
+	public LocalTime getShow_time() {
+		return show_time;
+	}
+
+	public void setShow_time(LocalTime show_time) {
+		this.show_time = show_time;
+	}
+
+	public String getLanguages() {
+		return languages;
+	}
+
+	public void setLanguages(String languages) {
+		this.languages = languages;
+	}
 	
 //	private double pricePerSeat;
+	
+	
 }

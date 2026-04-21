@@ -38,5 +38,103 @@ public class Theatre {
 	@Autowired
 	@OneToMany
 	List<Screen> screen;
+
+	public Long getTheatre_id() {
+		return theatre_id;
+	}
+
+	public void setTheatre_id(Long theatre_id) {
+		this.theatre_id = theatre_id;
+	}
+
+	public String getTheatre_name() {
+		return theatre_name;
+	}
+
+	public void setTheatre_name(String theatre_name) {
+		this.theatre_name = theatre_name;
+	}
+
+	public String getAddress() {
+		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public String getCity() {
+		return city;
+	}
+
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	public Integer getPincode() {
+		return pincode;
+	}
+
+	public void setPincode(Integer pincode) {
+		this.pincode = pincode;
+	}
+
+	public String getLoc() {
+		return loc;
+	}
+
+	public void setLoc(String loc) {
+		this.loc = loc;
+	}
+
+	public String getTheatre_status() {
+		return theatre_status;
+	}
+
+	public void setTheatre_status(String theatre_status) {
+		this.theatre_status = theatre_status;
+	}
+
+	public String getRejectReason() {
+		return rejectReason;
+	}
+
+	public void setRejectReason(String rejectReason) {
+		this.rejectReason = rejectReason;
+	}
+
+	public LocalDateTime getCreatedDateTime() {
+		return createdDateTime;
+	}
+
+	public void setCreatedDateTime(LocalDateTime createdDateTime) {
+		this.createdDateTime = createdDateTime;
+	}
+
+	public LocalDateTime getUpdatedDateTime() {
+		return updatedDateTime;
+	}
+
+	public void setUpdatedDateTime(LocalDateTime updatedDateTime) {
+		this.updatedDateTime = updatedDateTime;
+	}
+
+	public List<Movie> getMovie() {
+		return movie;
+	}
+
+	public void setMovie(List<Movie> movie) {
+		this.movie = movie;
+	}
+
+	public List<Screen> getScreen() {
+		return screen;
+	}
+
+	public void setScreen(List<Screen> screen) {
+		this.screen = screen;
+	}
+	
+	
 	
 }

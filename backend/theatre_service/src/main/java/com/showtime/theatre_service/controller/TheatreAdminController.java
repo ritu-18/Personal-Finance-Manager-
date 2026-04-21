@@ -4,8 +4,11 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,6 +23,7 @@ import com.showtime.theatre_service.service.TheatreAdminService;
 
 @RestController
 @RequestMapping("/theatreAdmin")
+@CrossOrigin(origins = "http://localhost:5175")
 public class TheatreAdminController {
 	
 	@Autowired
@@ -82,6 +86,44 @@ public class TheatreAdminController {
 	        return ResponseEntity
 	                .status(500)
 	                .body("Something went wrong while fetching theatres: " + e.getMessage());
+	    }
+	}
+	
+	@GetMapping("/allTheathreAdmin")
+	public ResponseEntity<?> getAllTheatreAdmin(@RequestParam(defaultValue = "0") Integer page,
+	        @RequestParam(defaultValue = "10") Integer size,
+	        @RequestParam(defaultValue = "tid") String sortBy,
+	        @RequestParam(defaultValue = "asc") String sortDir
+	        ){
+		try {
+			Page<TheatreAdmin> theatreAdmin = theatreAdminService.getAllTheatreAdmin(page,size,sortBy,sortDir);
+				return ResponseEntity.ok(theatreAdmin);
+			}catch(Exception e) {
+				return ResponseEntity
+		                .status(500)
+		                .body("Something went wrong while fetching theatres Admin: " + e.getMessage());
+			}
+		}
+
+	
+	@GetMapping("/{tid}")
+	public ResponseEntity<?> getTheatreById(@PathVariable Integer tid) {
+
+	    try {
+	        Theatre theatre = theatreAdminService.getTheatreById(tid);
+	        return ResponseEntity.ok(theatre);
+
+	    } catch (RuntimeException e) {
+
+	        return ResponseEntity
+	                .badRequest()
+	                .body(e.getMessage());
+
+	    } catch (Exception e) {
+
+	        return ResponseEntity
+	                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                .body("Something went wrong");
 	    }
 	}
 

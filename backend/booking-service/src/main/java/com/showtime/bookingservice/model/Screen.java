@@ -27,6 +27,32 @@ public class Screen {
 	private LocalTime screen_time;
 	@Enumerated(EnumType.STRING)
 	private FormatSupported format_supported;
+	public Integer getScreen_id() {
+		return screen_id;
+	}
+	public void setScreen_id(Integer screen_id) {
+		this.screen_id = screen_id;
+	}
+	public Theatre getTheatre() {
+		return theatre;
+	}
+	public void setTheatre(Theatre theatre) {
+		this.theatre = theatre;
+	}
+	public LocalTime getScreen_time() {
+		return screen_time;
+	}
+	public void setScreen_time(LocalTime screen_time) {
+		this.screen_time = screen_time;
+	}
+	public FormatSupported getFormat_supported() {
+		return format_supported;
+	}
+	public void setFormat_supported(FormatSupported format_supported) {
+		this.format_supported = format_supported;
+	}
+	
+	
 	
 
 }

@@ -39,4 +39,62 @@ public class Seat {
 	@Enumerated(EnumType.STRING)
 	private StatusSeat status;
 
+	public Integer getSeatId() {
+		return seatId;
+	}
+
+	public void setSeatId(Integer seatId) {
+		this.seatId = seatId;
+	}
+
+	public String getSeatNumber() {
+		return seatNumber;
+	}
+
+	public void setSeatNumber(String seatNumber) {
+		this.seatNumber = seatNumber;
+	}
+
+	public String getRowLabel() {
+		return rowLabel;
+	}
+
+	public void setRowLabel(String rowLabel) {
+		this.rowLabel = rowLabel;
+	}
+
+	public Category getCategory() {
+		return category;
+	}
+
+	public void setCategory(Category category) {
+		this.category = category;
+	}
+
+	public Screen getScreen() {
+		return screen;
+	}
+
+	public void setScreen(Screen screen) {
+		this.screen = screen;
+	}
+
+	public boolean isBlocked() {
+		return isBlocked;
+	}
+
+	public void setBlocked(boolean isBlocked) {
+		this.isBlocked = isBlocked;
+	}
+
+	public StatusSeat getStatus() {
+		return status;
+	}
+
+	public void setStatus(StatusSeat status) {
+		this.status = status;
+	}
+	
+	
+
 }

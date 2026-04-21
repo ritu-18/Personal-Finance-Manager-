@@ -15,4 +15,6 @@ public interface TheatreRepo extends JpaRepository<Theatre, Integer> {
 	 List<Theatre> findByTheatreAdmin(TheatreAdmin theatreAdmin);
 	 Page<Theatre> findByStatus(TheaterReqStatus status, Pageable pageable);
 	 
+	 
 }
+

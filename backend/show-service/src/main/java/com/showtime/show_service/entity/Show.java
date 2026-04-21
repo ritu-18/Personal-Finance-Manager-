@@ -36,5 +36,55 @@ public class Show {
 	@Autowired
 	@ManyToOne
 	private Screen screen;
+
+	public Integer getShowId() {
+		return showId;
+	}
+
+	public void setShowId(Integer showId) {
+		this.showId = showId;
+	}
+
+	public LocalDate getShowDate() {
+		return showDate;
+	}
+
+	public void setShowDate(LocalDate showDate) {
+		this.showDate = showDate;
+	}
+
+	public LocalTime getShow_time() {
+		return show_time;
+	}
+
+	public void setShow_time(LocalTime show_time) {
+		this.show_time = show_time;
+	}
+
+	public String getLanguage() {
+		return language;
+	}
+
+	public void setLanguage(String language) {
+		this.language = language;
+	}
+
+	public Movie getMovie() {
+		return movie;
+	}
+
+	public void setMovie(Movie movie) {
+		this.movie = movie;
+	}
+
+	public Screen getScreen() {
+		return screen;
+	}
+
+	public void setScreen(Screen screen) {
+		this.screen = screen;
+	}
+	
+	
 	
 }

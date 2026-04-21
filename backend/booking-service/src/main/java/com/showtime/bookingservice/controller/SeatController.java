@@ -1,5 +1,6 @@
 package com.showtime.bookingservice.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,10 +20,12 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/api/seats")
 @RequiredArgsConstructor
 public class SeatController {
-	
-	private final SeatStatusRepo seatStatusRepo;
-	private final SeatRepo seatRepo;
-	private final ShowRepo showRepo;
+	@Autowired
+	private  SeatStatusRepo seatStatusRepo;
+	@Autowired
+	private SeatRepo seatRepo;
+	@Autowired
+	private ShowRepo showRepo ;
 
 	 // Get seat status for a seat + show
     @GetMapping("/status/{seatId}/{showId}")

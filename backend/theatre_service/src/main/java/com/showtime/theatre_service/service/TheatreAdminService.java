@@ -28,8 +28,16 @@ public class TheatreAdminService {
 	@Autowired
 	private TheatreRepo theatreRepo;
 	
+	
+	
 	//theatreAdmin req
 	public TheatreAdmin registerTheatreAdmin(TheatreAdminRegisterRequestDTO dto) {
+		if (theatreAdminRepo.existsByEmail(dto.getEmail())) {
+	        throw new RuntimeException("Email already exists!");
+	    }
+		if(theatreAdminRepo.existsByAddress(dto.getAddress())) {
+			throw new RuntimeException("Address allready exists");
+		}
 	    TheatreAdmin admin = new TheatreAdmin();
 	    BeanUtils.copyProperties(dto, admin);
 	    
@@ -88,13 +96,32 @@ public class TheatreAdminService {
 		return admin;
 	}
 	//fetch all theatre
-	public Page<Theatre> getAllTheatre(Integer page, Integer size, String sortBy, String SortDir){
-		Sort sort = SortDir.equalsIgnoreCase("desc")?
+	public Page<Theatre> getAllTheatre(Integer page, Integer size, String sortBy, String sortDir){
+		Sort sort = sortDir.equalsIgnoreCase("desc")?
 				Sort.by(sortBy).descending():
 				Sort.by(sortBy).ascending();
 		Pageable pageable = PageRequest.of(page, size, sort);
 		return theatreRepo.findAll(pageable);
 	}
+	//fetch theatre by tid 
+	public Theatre getTheatreById(Integer tid) {
+		Theatre theatre = theatreRepo.findById(tid).orElseThrow(()-> new RuntimeException("Theatre not found"));
+		
+		if(theatre.getStatus() != TheaterReqStatus.APPROVED) {
+			throw new RuntimeException( "Your theatre is not approved yet. Please contact Super Admin.");
+		}
+		return theatre;
+	}
+
+	public Page<TheatreAdmin> getAllTheatreAdmin(Integer page, Integer size, String sortBy, String sortDir) {
+		Sort sort = sortDir.equalsIgnoreCase("desc")?
+				Sort.by(sortBy).descending():
+				Sort.by(sortBy).ascending();
+		Pageable pageable = PageRequest.of(page, size, sort);
+		return theatreAdminRepo.findAll(pageable);
+	}
+	
+	
 	
 	
 

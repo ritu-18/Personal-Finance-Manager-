@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.showtime.bookingservice.dto.BookingRequestDTO;
@@ -32,13 +33,18 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class Boooking_ServiceImpl implements Booking_Service {
-
-    private final UserRepo userRepository;
-    private final ShowRepo showRepository;
-    private final SeatRepo seatRepository;
-    private final BookingRepo bookingRepository;
-    private final BookingSeatRepo bookingSeatRepository;
-    private final SeatStatusRepo seatStatusRepository;
+	@Autowired
+    private  UserRepo userRepository ;
+	@Autowired
+    private ShowRepo showRepository;
+	@Autowired
+    private SeatRepo seatRepository;
+	@Autowired
+    private BookingRepo bookingRepository;
+	@Autowired
+    private BookingSeatRepo bookingSeatRepository;
+	@Autowired
+    private SeatStatusRepo seatStatusRepository;
 
     // ================= CREATE BOOKING =================
     @Override

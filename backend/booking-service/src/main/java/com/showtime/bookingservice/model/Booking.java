@@ -52,4 +52,68 @@ public class Booking {
 	private LocalDateTime created_at;
 	
 	private String order_id;
+
+	public Integer getBooking_id() {
+		return booking_id;
+	}
+
+	public void setBooking_id(Integer booking_id) {
+		this.booking_id = booking_id;
+	}
+
+	public User getUser() {
+		return user;
+	}
+
+	public void setUser(User user) {
+		this.user = user;
+	}
+
+	public Show getShow() {
+		return show;
+	}
+
+	public void setShow(Show show) {
+		this.show = show;
+	}
+
+	public double getTotal_amount() {
+		return total_amount;
+	}
+
+	public void setTotal_amount(double total_amount) {
+		this.total_amount = total_amount;
+	}
+
+	public BookingStatus getStatus() {
+		return status;
+	}
+
+	public void setStatus(BookingStatus status) {
+		this.status = status;
+	}
+
+	public List<BookingSeat> getBookingseats() {
+		return bookingseats;
+	}
+
+	public void setBookingseats(List<BookingSeat> bookingseats) {
+		this.bookingseats = bookingseats;
+	}
+
+	public LocalDateTime getCreated_at() {
+		return created_at;
+	}
+
+	public void setCreated_at(LocalDateTime created_at) {
+		this.created_at = created_at;
+	}
+
+	public String getOrder_id() {
+		return order_id;
+	}
+
+	public void setOrder_id(String order_id) {
+		this.order_id = order_id;
+	}
 }

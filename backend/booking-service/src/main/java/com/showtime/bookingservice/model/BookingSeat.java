@@ -30,4 +30,38 @@ public class BookingSeat {
     @JoinColumn(name = "seat_status_id")
     private SeatStatus status;
 
+	public Integer getBookingseat_id() {
+		return bookingseat_id;
+	}
+
+	public void setBookingseat_id(Integer bookingseat_id) {
+		this.bookingseat_id = bookingseat_id;
+	}
+
+	public Booking getBooking() {
+		return booking;
+	}
+
+	public void setBooking(Booking booking) {
+		this.booking = booking;
+	}
+
+	public Double getAmount() {
+		return amount;
+	}
+
+	public void setAmount(Double amount) {
+		this.amount = amount;
+	}
+
+	public SeatStatus getStatus() {
+		return status;
+	}
+
+	public void setStatus(SeatStatus status) {
+		this.status = status;
+	}
+	
+	
+
 }

@@ -25,15 +25,15 @@ public class TheatreAdmin {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer taid;
-	
+	@Column(nullable = false)
 	private String name;
-	
+	@Column(unique = true,nullable = false)
 	private String email;
-	
+	@Column(unique = true,nullable = false)
 	private String address;
-	
+	@Column(nullable = false)
 	private String city;
-	
+	@Column(nullable = false)
 	private String doc;
 	
 	@Enumerated(EnumType.STRING)  

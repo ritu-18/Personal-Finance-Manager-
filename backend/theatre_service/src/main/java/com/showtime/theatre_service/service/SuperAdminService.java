@@ -22,6 +22,7 @@ import com.showtime.theatre_service.repository.SuperAdminRepo;
 import com.showtime.theatre_service.repository.TheatreAdminRepo;
 import com.showtime.theatre_service.repository.TheatreRepo;
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 
 @Service
@@ -49,6 +50,11 @@ public class SuperAdminService {
 		}
 		return sa;
 	}
+	//logout
+	public String logout(HttpSession session) {
+        session.invalidate(); // invalidate the session
+        return "Logged out successfully";
+    }
 	
 	//pending request of theatreAdmin
 	public Page<TheatreAdmin> getPendingTheatreAdmin(Integer page, Integer size, String sortBy, String SortDir){

@@ -2,6 +2,7 @@ package com.showtime.bookingservice.controller;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -23,8 +24,9 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/booking")
 @RequiredArgsConstructor
 public class BookingController {
-
-	 private final Booking_Service bookingService;
+	
+	@Autowired
+	 private Booking_Service bookingService;
 	 
 	  // 1️- Create a booking
 	    @PostMapping("/create")
@@ -45,7 +47,7 @@ public class BookingController {
    
 
 	    // 3️- Get all bookings
-	    @GetMapping
+	    @GetMapping("/getAllBooking")
 	    public ResponseEntity<List<BookingResponseDTO>> getAllBookings() {
 	        List<BookingResponseDTO> bookings = bookingService.getAllBookings();
 	        return new ResponseEntity<>(bookings, HttpStatus.OK);

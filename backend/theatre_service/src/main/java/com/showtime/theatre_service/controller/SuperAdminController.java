@@ -1,13 +1,10 @@
 package com.showtime.theatre_service.controller;
 
-import java.util.List;
-import java.util.Map;
+
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -19,16 +16,20 @@ import org.springframework.web.bind.annotation.RestController;
 import com.showtime.theatre_service.dto.AdminApprovalRequestDTO;
 import com.showtime.theatre_service.dto.ApproveAdminRequest;
 import com.showtime.theatre_service.entity.SuperAdmin;
-import com.showtime.theatre_service.entity.TheaterReqStatus;
 import com.showtime.theatre_service.entity.Theatre;
 import com.showtime.theatre_service.entity.TheatreAdmin;
 import com.showtime.theatre_service.repository.TheatreRepo;
 import com.showtime.theatre_service.service.SuperAdminService;
+
+import jakarta.servlet.http.HttpSession;
+
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 
 
 @RestController
 @RequestMapping("/superAdmin")
+@CrossOrigin(origins = "http://localhost:5175", allowCredentials = "true")
 public class SuperAdminController {
 	
 	@Autowired
@@ -50,7 +51,12 @@ public class SuperAdminController {
 	        return ResponseEntity.badRequest().body(e.getMessage()); 
 	    }
 	}
-
+	@PostMapping("/logout")
+    public ResponseEntity<String> logout(HttpSession session) {
+        String message = superAdminService.logout(session);
+        return ResponseEntity.ok(message);
+    }
+	
 	
 	@GetMapping("/pendingAdmin")
 	public ResponseEntity<?> getPendingAdmins(

@@ -20,6 +20,32 @@ public class BookingResponseDTO {
 	private BookingStatus status;
 	private Double amount;
 	private String orderId;
+	public Integer getBookingId() {
+		return bookingId;
+	}
+	public void setBookingId(Integer bookingId) {
+		this.bookingId = bookingId;
+	}
+	public BookingStatus getStatus() {
+		return status;
+	}
+	public void setStatus(BookingStatus status) {
+		this.status = status;
+	}
+	public Double getAmount() {
+		return amount;
+	}
+	public void setAmount(Double amount) {
+		this.amount = amount;
+	}
+	public String getOrderId() {
+		return orderId;
+	}
+	public void setOrderId(String orderId) {
+		this.orderId = orderId;
+	}
+	
+	
 	
     
 }

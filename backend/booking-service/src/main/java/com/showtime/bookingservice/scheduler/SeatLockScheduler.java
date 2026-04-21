@@ -3,6 +3,7 @@ package com.showtime.bookingservice.scheduler;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -18,9 +19,10 @@ import lombok.RequiredArgsConstructor;
 @Component
 @RequiredArgsConstructor
 public class SeatLockScheduler {
-
-    private final SeatStatusRepo seatStatusRepository;
-    private final SeatRepo seatRepository;
+	@Autowired
+    private SeatStatusRepo seatStatusRepository;
+	@Autowired
+    private SeatRepo seatRepository;
 
     // Runs every 1 minute
     @Scheduled(fixedRate = 60000)

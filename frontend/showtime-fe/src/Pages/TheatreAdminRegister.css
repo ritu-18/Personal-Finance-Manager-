@@ -1,0 +1,107 @@
+/* ===== PAGE BACKGROUND (WHITE) ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #ffffff;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== BLACK FORM CARD ===== */
+.register-container {
+  width: 420px;
+  padding: 40px;
+  background-color: #000000;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Heading */
+.register-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #ffffff;
+}
+
+/* ===== INPUT FIELDS DEFAULT (BLACK) ===== */
+.register-container input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  border: 1px solid #ffffff;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+/* Placeholder color */
+.register-container input::placeholder {
+  color: #cccccc;
+}
+
+/* ===== WHEN CLICKED (FOCUS) ===== */
+.register-container input:focus {
+  background-color: #ffffff;   /* becomes white */
+  color: #000000;              /* text becomes black */
+  border: 1px solid #ffffff;
+}
+
+/* ===== BUTTON ===== */
+.register-container button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  background-color: #ffffff;
+  color: #000000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Button hover */
+.register-container button:hover {
+  background-color: #dddddd;
+}
+
+/* Disabled */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Success Message */
+.success-msg {
+  margin-top: 15px;
+  color: #00ff88;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Error Message */
+.error-msg {
+  margin-top: 15px;
+  color: #ff4d4d;
+  text-align: center;
+  font-weight: 500;
+}
